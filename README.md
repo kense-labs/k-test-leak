@@ -1,6 +1,6 @@
 # k-test-leak
 
-K0859 · 句柄泄漏检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0859 · 句柄泄漏检查 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 资源句柄泄漏检查器，对比测试前后打开与释放句柄数量，拦截过度释放（double close）并报告净泄漏数量。
 
@@ -11,7 +11,7 @@ K0859 · 句柄泄漏检查 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import test_leak;`：
 
 ```sh
-k add kense-labs/k-test-leak --version "^0.1.0"
+k add kense-labs/k-test-leak --version "^0.1.1"
 k lock
 k audit
 ```

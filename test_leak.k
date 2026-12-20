@@ -1,0 +1,32 @@
+namespace test_leak;
+
+import std;
+import .internal.core;
+
+struct LeakReport {
+    ok:     bool = false,
+    rc:     i64  = 0,
+    leaked: i64  = 0,
+}
+
+fn leak_diagnostic(rc: i64) -> const u8[:] {
+    if rc == 0 { return "ok"; }
+    if rc == 1 { return "invalid_handle_counts"; }
+    if rc == 2 { return "double_close_detected"; }
+    if rc == 3 { return "handle_leak_detected"; }
+    return "unknown_error";
+}
+
+fn check_handles(opened: i64, closed: i64) -> LeakReport {
+    if opened < 0 || closed < 0 {
+        return LeakReport { ok: false, rc: 1, leaked: 0 };
+    }
+    let leaked = core::net_delta(opened, closed);
+    if leaked < 0 {
+        return LeakReport { ok: false, rc: 2, leaked: leaked };
+    }
+    if leaked > 0 {
+        return LeakReport { ok: false, rc: 3, leaked: leaked };
+    }
+    return LeakReport { ok: true, rc: 0, leaked: 0 };
+}

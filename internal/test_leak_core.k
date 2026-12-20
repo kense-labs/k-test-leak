@@ -1,4 +1,4 @@
-namespace core;
+namespace test_leak_core;
 
 import std;
 

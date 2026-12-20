@@ -1,7 +1,7 @@
 namespace test_leak;
 
 import std;
-import .internal.core;
+import .internal.test_leak_core;
 
 struct LeakReport {
     ok:     bool = false,
@@ -21,7 +21,7 @@ fn check_handles(opened: i64, closed: i64) -> LeakReport {
     if opened < 0 || closed < 0 {
         return LeakReport { ok: false, rc: 1, leaked: 0 };
     }
-    let leaked = core::net_delta(opened, closed);
+    let leaked = test_leak_core::net_delta(opened, closed);
     if leaked < 0 {
         return LeakReport { ok: false, rc: 2, leaked: leaked };
     }

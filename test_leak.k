@@ -9,7 +9,7 @@ struct LeakReport {
     leaked: i64  = 0,
 }
 
-fn leak_diagnostic(rc: i64) -> const u8[:] {
+inline fn leak_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_handle_counts"; }
     if rc == 2 { return "double_close_detected"; }
@@ -17,7 +17,7 @@ fn leak_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn check_handles(opened: i64, closed: i64) -> LeakReport {
+inline fn check_handles(opened: i64, closed: i64) -> LeakReport {
     if opened < 0 || closed < 0 {
         return LeakReport { ok: false, rc: 1, leaked: 0 };
     }
